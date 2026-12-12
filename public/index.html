@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assistir Minissérie Completa</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #0f0f12; color: #fff; }
+    .container { max-width: 480px; margin: 0 auto; padding: 18px 16px 60px; }
+    .badge-top { text-align: center; color: #f5c518; font-weight: 800; font-size: 13px; margin-bottom: 4px; text-transform: uppercase; }
+    h1 { text-align: center; font-size: 22px; line-height: 1.25; margin-bottom: 8px; }
+    .subtitle { text-align: center; color: #b5b5c0; font-size: 13.5px; line-height: 1.4; margin-bottom: 14px; }
+    .video-wrapper { position: relative; border-radius: 16px; overflow: hidden; border: 2px solid #e50914; margin-bottom: 16px; background: #000; }
+    .video-wrapper video { width: 100%; display: block; max-height: 520px; object-fit: cover; }
+    .unmute-btn { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); background: #e50914; color: #fff; border: 1.5px solid #fff; padding: 8px 16px; border-radius: 30px; font-weight: 800; font-size: 12px; cursor: pointer; z-index: 10; }
+    .video-caption { background: #181820; text-align: center; padding: 8px; font-size: 12px; color: #f5c518; font-weight: 700; }
+    .offer-card { background: #181820; border: 1.5px solid #2e2e3a; border-radius: 16px; padding: 18px; text-align: center; margin-bottom: 22px; }
+    .offer-tag { display: inline-block; background: #e50914; color: #fff; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 6px; margin-bottom: 10px; text-transform: uppercase; }
+    .benefits { list-style: none; text-align: left; margin-bottom: 14px; font-size: 13.5px; color: #e2e2e8; }
+    .benefits li { margin-bottom: 7px; }
+    .price-big { font-size: 34px; font-weight: 900; color: #fff; margin: 6px 0 14px; }
+    .btn-red { width: 100%; background: #e50914; color: #fff; border: none; padding: 16px; border-radius: 10px; font-size: 15.5px; font-weight: 900; cursor: pointer; text-transform: uppercase; }
+    .social-title { text-align: center; font-size: 15px; font-weight: 700; margin-bottom: 12px; }
+    .wpp-card { background: #0b141a; border-radius: 14px; padding: 14px; border: 1px solid #222e35; }
+    .wpp-header { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #222e35; padding-bottom: 10px; margin-bottom: 12px; }
+    .wpp-avatar { width: 36px; height: 36px; border-radius: 50%; background: #25d366; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #000; }
+    .msg-in, .msg-out { max-width: 82%; padding: 9px 12px; border-radius: 10px; font-size: 13px; margin-bottom: 8px; line-height: 1.35; }
+    .msg-out { background: #005c4b; margin-left: auto; }
+    .msg-in { background: #202c33; }
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 999; align-items: center; justify-content: center; padding: 16px; }
+    .modal-box { background: #181822; border: 2px solid #f5c518; border-radius: 18px; max-width: 420px; width: 100%; padding: 22px; text-align: center; }
+    .modal-badge { background: #f5c518; color: #000; font-weight: 900; font-size: 12px; padding: 4px 12px; border-radius: 20px; display: inline-block; margin-bottom: 10px; }
+    .modal-box h2 { font-size: 20px; margin-bottom: 8px; color: #fff; }
+    .modal-box p { font-size: 13.5px; color: #ccc; margin-bottom: 14px; line-height: 1.4; }
+    .vip-list { text-align: left; background: #111118; padding: 12px; border-radius: 10px; margin-bottom: 16px; font-size: 13px; list-style: none; }
+    .vip-list li { margin-bottom: 7px; color: #e5e5e5; }
+    .btn-vip { width: 100%; background: #22c55e; color: #000; border: none; padding: 15px; border-radius: 10px; font-size: 14.5px; font-weight: 900; cursor: pointer; margin-bottom: 12px; text-transform: uppercase; }
+    .btn-skip { background: none; border: none; color: #9ca3af; font-size: 13px; text-decoration: underline; cursor: pointer; padding: 6px; }
+    #checkout-screen { display: none; background: #f3f4f6; color: #111827; min-height: 100vh; padding-bottom: 50px; }
+    .urgency-bar { background: #1d4ed8; color: #fff; text-align: center; padding: 10px; font-weight: 700; font-size: 14px; position: sticky; top: 0; z-index: 50; }
+    .chk-wrap { max-width: 480px; margin: 0 auto; padding: 14px; }
+    .chk-card { background: #fff; border-radius: 12px; padding: 15px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .chk-card h3 { font-size: 15px; margin-bottom: 10px; color: #1f2937; }
+    .chk-video-teaser { border-radius: 10px; overflow: hidden; margin-bottom: 12px; background: #000; display: none; }
+    .chk-video-teaser video { width: 100%; max-height: 220px; object-fit: cover; display: block; }
+    .chk-video-badge { background: #dc2626; color: #fff; font-size: 11px; font-weight: 800; text-align: center; padding: 5px; }
+    .summary-row { display: flex; gap: 12px; align-items: center; }
+    .input-group { margin-bottom: 10px; }
+    .input-group input { width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; }
+    .bump-box { border: 2px dashed #f59e0b; background: #fffbeb; border-radius: 10px; padding: 12px; cursor: pointer; display: flex; align-items: flex-start; gap: 10px; }
+    .bump-box input { margin-top: 4px; width: 18px; height: 18px; }
+    .btn-pay { width: 100%; background: #16a34a; color: #fff; border: none; padding: 16px; border-radius: 10px; font-size: 16px; font-weight: 800; cursor: pointer; margin-top: 8px; }
+    #pix-screen { display: none; text-align: center; }
+    .qr-img { width: 220px; height: 220px; margin: 14px auto; display: block; border: 1px solid #e5e7eb; padding: 8px; border-radius: 10px; }
+    .pix-copy { width: 100%; padding: 10px; font-size: 12px; border: 1px solid #d1d5db; border-radius: 8px; background: #f9fafb; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <div id="sales-screen" class="container">
+    <div class="badge-top">🔥 Cena inédita • Em alta no Brasil</div>
+    <h1 id="ui-title">Meu Marido Bilionário Só Me Dá 9,90 Por Mês</h1>
+    <p class="subtitle" id="ui-subtitle">Assista à cena abaixo e libere agora a continuação completa (300 episódios) sem cortes.</p>
+    <div class="video-wrapper">
+      <button type="button" id="unmute-btn" class="unmute-btn" onclick="unmuteMainVideo()">🔊 CLIQUE PARA ATIVAR O SOM</button>
+      <video id="ui-video" autoplay muted loop playsinline controls></video>
+      <div class="video-caption">⚡ O final completo abre automaticamente após o PIX</div>
+    </div>
+    <div class="offer-card">
+      <div class="offer-tag">Liberação imediata no celular</div>
+      <ul class="benefits">
+        <li>✔ Continuação Completa (Todos os 300 episódios)</li>
+        <li>✔ Acesso Vitalício e Imediato</li>
+        <li>✔ Sem mensalidades (Pagamento único)</li>
+      </ul>
+      <div class="price-big" id="ui-price-basic">R$ 5,90</div>
+      <button type="button" class="btn-red" onclick="openUpsellModal()">CONTINUAR ASSISTINDO POR <span id="ui-btn-price">R$ 5,90</span></button>
+    </div>
+    <div class="social-title">Quem assistiu, amou! ❤️</div>
+    <div class="wpp-card">
+      <div class="wpp-header">
+        <div class="wpp-avatar">E</div>
+        <div>
+          <div style="font-weight:700; font-size:14px;">Eliane Cliente</div>
+          <div style="font-size:11px; color:#25d366;">online</div>
+        </div>
+      </div>
+      <div class="msg-out">Aqui está o link com todos os episódios da minissérie! Bom filme 🍿</div>
+      <div class="msg-in">Muito obrigada! Já estou assistindo o final aqui, choquei com a revelação 😍</div>
+    </div>
+  </div>
+          }, 3000);
+      } catch (e) { alert('Erro de conexão: ' + e.message); btn.disabled = false; updateTotal(); }
+    }
+    function copyPix() {
+      var input = document.getElementById('pix-code-text');
+      input.select(); navigator.clipboard.writeText(input.value);
+      alert('Código PIX Copia e Cola copiado!');
+    }
+    init();
+  </script>
+</body>
+</html>
+  <div id="checkout-screen">
+    <div class="urgency-bar">⏱ Sua reserva expira em <span id="timer">06:22</span></div>
+    <div class="chk-wrap">
+      <div id="chk-video-box" class="chk-video-teaser">
+        <video id="chk-video" autoplay muted loop playsinline></video>
+        <div class="chk-video-badge">🎬 Conclua o PIX abaixo para liberar a continuação na hora</div>
+      </div>
+      <div class="chk-card">
+        <h3>Resumo do Pedido</h3>
+        <div class="summary-row">
+          <div>
+            <div id="chk-prod-name" style="font-weight:700; font-size:15px;">Minissérie Completa</div>
+            <div id="chk-prod-price" style="color:#16a34a; font-weight:800; font-size:18px; margin-top:4px;">R$ 5,90 à vista no PIX</div>
+          </div>
+        </div>
+      </div>
+      <div id="form-area">
+        <div class="chk-card">
+          <h3>👤 Identificação</h3>
+          <div class="input-group"><input type="text" id="cust-name" placeholder="Nome completo" required /></div>
+          <div class="input-group"><input type="email" id="cust-email" placeholder="E-mail que receberá o acesso" required /></div>
+          <div class="input-group"><input type="tel" id="cust-phone" placeholder="WhatsApp (DDD) 90000-0000" required /></div>
+          <div class="input-group"><input type="text" id="cust-cpf" placeholder="CPF (somente números)" maxlength="14" required /></div>
+        </div>
+        <div class="chk-card">
+          <h3>🔥 Aproveite essa oferta especial!</h3>
+          <label class="bump-box">
+            <input type="checkbox" id="bump-check" onchange="updateTotal()" />
+            <div>
+              <div id="chk-bump-title" style="font-weight:700; font-size:14px;">Pacote Extra: +50 Minisséries Virais</div>
+              <div style="font-size:12px; color:#4b5563; margin:2px 0;">Adicione agora com desconto especial no mesmo PIX.</div>
+              <div id="chk-bump-price" style="color:#d97706; font-weight:800; font-size:14px;">+ R$ 5,00</div>
+            </div>
+          </label>
+          <button type="button" class="btn-pay" id="btn-submit-pix" onclick="generatePix()">GERAR PIX AGORA • <span id="chk-total-btn">R$ 5,90</span></button>
+        </div>
+      </div>
+      <div id="pix-screen" class="chk-card">
+        <h3 style="justify-content:center; color:#16a34a;">✅ Pedido Gerado! Escaneie ou copie o PIX</h3>
+        <p style="font-size:13px; color:#4b5563;">Assim que o pagamento for confirmado, o vídeo completo abrirá automaticamente.</p>
+        <img id="qr-image" class="qr-img" src="" alt="QR Code PIX" />
+        <input type="text" id="pix-code-text" class="pix-copy" readonly />
+        <button type="button" class="btn-pay" onclick="copyPix()">📋 COPIAR CÓDIGO PIX</button>
+        <div id="pix-status-msg" style="margin-top:12px; font-size:13px; font-weight:700; color:#2563eb;">Aguardando pagamento...</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    var CONFIG = { priceBasic: 5.90, priceVip: 14.90, priceBump: 5.00, productTitle: 'Meu Marido Bilionário Só Me Dá 9,90 Por Mês', bumpTitle: 'Pacote Extra: +50 Minisséries Virais em Alta' };
+    var selectedPlan = 'basic';
+    var pollingInterval = null;
+
+    function formatBRL(val) { return Number(val || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
+    function unmuteMainVideo() { var vid = document.getElementById('ui-video'); vid.muted = false; vid.currentTime = 0; vid.play(); document.getElementById('unmute-btn').style.display = 'none'; }
+    function getTrackingParams() {
+      var params = new URLSearchParams(window.location.search);
+      var data = {};
+      ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','src','sck','fbclid'].forEach(function(k) { if (params.get(k)) data[k] = params.get(k); });
+      return data;
+    }
+    function injectLowTrackPixel(pixelId) {
+      if (!pixelId) return;
+      window.lowtrackPixelId = pixelId;
+      var s = document.createElement('script');
+      s.src = 'https://lowtrack.com.br' + encodeURIComponent(pixelId);
+      s.async = true; document.head.appendChild(s);
+    }
+    async function init() {
+      try {
+        var res = await fetch('/api/public-config');
+        CONFIG = Object.assign(CONFIG, await res.json());
+        injectLowTrackPixel(CONFIG.lowtrackPixelId);
+        if (CONFIG.productTitle) document.getElementById('ui-title').innerText = CONFIG.productTitle;
+        if (CONFIG.productSubtitle) document.getElementById('ui-subtitle').innerText = CONFIG.productSubtitle;
+        if (CONFIG.trailerVideoUrl) {
+          var v1 = document.getElementById('ui-video'), v2 = document.getElementById('chk-video');
+          v1.src = CONFIG.trailerVideoUrl; v1.load(); v2.src = CONFIG.trailerVideoUrl; v2.load();
+          document.getElementById('chk-video-box').style.display = 'block';
+        }
+        document.getElementById('ui-price-basic').innerText = formatBRL(CONFIG.priceBasic);
+        document.getElementById('ui-btn-price').innerText = formatBRL(CONFIG.priceBasic);
+        document.getElementById('ui-vip-price').innerText = formatBRL(CONFIG.priceVip);
+        document.getElementById('ui-skip-price').innerText = formatBRL(CONFIG.priceBasic);
+        document.getElementById('chk-bump-title').innerText = CONFIG.bumpTitle;
+        document.getElementById('chk-bump-price').innerText = '+ ' + formatBRL(CONFIG.priceBump);
+      } catch (e) {}
+    }
+    function openUpsellModal() { var v = document.getElementById('ui-video'); if (v) v.pause(); document.getElementById('upsell-modal').style.display = 'flex'; }
+    function goToCheckout(plan) {
+      selectedPlan = plan;
+      document.getElementById('upsell-modal').style.display = 'none';
+      document.getElementById('sales-screen').style.display = 'none';
+      document.getElementById('checkout-screen').style.display = 'block';
+      window.scrollTo(0, 0);
+      document.getElementById('chk-prod-name').innerText = plan === 'vip' ? 'Catálogo VIP +3.200 Minisséries (Acesso Vitalício)' : CONFIG.productTitle + ' (300 Episódios)';
+      updateTotal(); startTimer(382);
+    }
+    function updateTotal() {
+      var base = selectedPlan === 'vip' ? Number(CONFIG.priceVip) : Number(CONFIG.priceBasic);
+      var bump = document.getElementById('bump-check').checked ? Number(CONFIG.priceBump) : 0;
+      document.getElementById('chk-prod-price').innerText = formatBRL(base) + ' à vista no PIX';
+      document.getElementById('chk-total-btn').innerText = formatBRL(base + bump);
+    }
+    function startTimer(left) {
+      setInterval(function() { if (left <= 0) return; left--; document.getElementById('timer').innerText = String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0'); }, 1000);
+    }
+    async function generatePix() {
+      var btn = document.getElementById('btn-submit-pix');
+      var name = document.getElementById('cust-name').value, email = document.getElementById('cust-email').value, phone = document.getElementById('cust-phone').value, cpf = document.getElementById('cust-cpf').value, hasBump = document.getElementById('bump-check').checked;
+      if (!name || !cpf) return alert('Por favor, preencha seu nome e CPF para gerar o PIX.');
+      btn.disabled = true; btn.innerText = 'GERANDO PIX...';
+      try {
+        var res = await fetch('/api/create-pix', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name, email: email, phone: phone, cpf: cpf, planType: selectedPlan, hasBump: hasBump, tracking: getTrackingParams() }) });
+        var data = await res.json();
+        if (!res.ok) { alert(data.error || 'Erro ao gerar PIX'); btn.disabled = false; updateTotal(); return; }
+        document.getElementById('form-area').style.display = 'none';
+        document.getElementById('pix-screen').style.display = 'block';
+        document.getElementById('pix-code-text').value = data.pixCode;
+        document.getElementById('qr-image').src = 'https://qrserver.com' + encodeURIComponent(data.pixCode);
+        pollingInterval = setInterval(async function() {
+          var stRes = await fetch('/api/order-status/' + data.transactionId);
+          var stData = await stRes.json();
+          if (stData.status === 'PAID' && stData.deliveryUrl) {
+            clearInterval(pollingInterval);
+            document.getElementById('pix-status-msg').style.color = '#16a34a';
+            document.getElementById('pix-status-msg').innerText = '🎉 Pagamento confirmado! Abrindo suas séries...';
+            setTimeout(function() { window.location.href = stData.deliveryUrl; }, 1500);
+          }
+        }, 3000);
+      } catch (e) { alert('Erro de conexão: ' + e.message); btn.disabled = false; updateTotal(); }
+    }
+    function copyPix() { var i = document.getElementById('pix-code-text'); i.select(); navigator.clipboard.writeText(i.value); alert('Código PIX Copia e Cola copiado!'); }
+    init();
+  </script>
+</body>
+</html>
