@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Admin - Checkout & Vídeo</title>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #111827; color: #f9fafb; margin: 0; padding: 20px; }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    .card { background: #1f2937; border-radius: 12px; padding: 20px; margin-bottom: 18px; border: 1px solid #374151; }
+    h2 { margin-top: 0; font-size: 18px; color: #f5c518; }
+    label { display: block; font-size: 13px; color: #d1d5db; margin-bottom: 5px; font-weight: 600; }
+    input[type="text"], input[type="password"], input[type="number"] {
+      width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #4b5563;
+      background: #111827; color: #fff; margin-bottom: 14px; font-size: 14px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    button { background: #22c55e; color: #000; border: none; padding: 13px 20px; border-radius: 8px; font-weight: 800; cursor: pointer; width: 100%; font-size: 15px; }
+    .btn-upload { background: #3b82f6; color: #fff; margin-top: 8px; margin-bottom: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #374151; }
+    .badge-paid { background: #16a34a; color: #fff; padding: 2px 8px; border-radius: 6px; font-size: 11px; }
+    .badge-pend { background: #d97706; color: #fff; padding: 2px 8px; border-radius: 6px; font-size: 11px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div id="login-box" class="card">
+      <h2>🔐 Acesso ao Painel Admin</h2>
+      <label>Senha do Painel</label>
+      <input type="password" id="login-pass" placeholder="Digite sua senha (padrão: admin123)" />
+      <button onclick="login()">ENTRAR NO PAINEL</button>
+    </div>
+
+    <div id="admin-panel" style="display:none;">
+      <div class="card">
+        <h2>🎬 Subir Cena Inédita da Minissérie (Vídeo MP4)</h2>
+        <label>Escolha o arquivo de vídeo do celular ou PC (aparece no topo do checkout)</label>
+        <input type="file" id="video-file" accept="video/*" style="margin-bottom:8px; color:#fff;" />
+        <button class="btn-upload" onclick="uploadVideo()">⬆️ ENVIAR VÍDEO AGORA</button>
+        <label>Link atual do vídeo ativo (ou cole um link direto .mp4):</label>
+        <input type="text" id="cfg-trailerVideoUrl" placeholder="/uploads/previa-minisserie.mp4" />
+      </div>
+
+      <div class="card">
+        <h2>🐰 Credenciais BunnyPay (PIX + Split)</h2>
+        <label>Chave API (Apikey da BunnyPay)</label>
+        <input type="password" id="cfg-bunnyApiKey" placeholder="Cole aqui sua Apikey da BunnyPay" />
+        <div class="grid-2">
+          <div>
+            <label>Username Split (Dono da conta)</label>
+            <input type="text" id="cfg-splitUsername" value="carlosnk025" />
+          </div>
+          <div>
+            <label>URL do seu domínio (para Webhook)</label>
+            <input type="text" id="cfg-baseUrl" placeholder="https://onrender.com" />
+          </div>
+        </div>
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin-bottom:10px;">
+          <input type="checkbox" id="cfg-sendSplit100" checked />
+          Enviar credencial split com 100% na criação do PIX
+        </label>
+      </div>
+
+      <div class="card">
+        <h2>📊 Rastreamento LowTrack (ROI + CAPI)</h2>
+        <div class="grid-2">
+          <div>
+            <label>Pixel ID da LowTrack (pixel.js)</label>
+            <input type="text" id="cfg-lowtrackPixelId" placeholder="Ex: lt_123456" />
+          </div>
+          <div>
+            <label>API Token Webhook da LowTrack</label>
+            <input type="password" id="cfg-lowtrackApiToken" placeholder="Cole o API Token da LowTrack" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>💰 Preços e Link de Entrega</h2>
+        <label>Título da Minissérie Principal</label>
+        <input type="text" id="cfg-productTitle" />
+        <label>Subtítulo</label>
+        <input type="text" id="cfg-productSubtitle" />
+        <div class="grid-2">
+          <div>
+            <label>Preço Série Única (R$)</label>
+            <input type="number" step="0.01" id="cfg-priceBasic" />
+          </div>
+          <div>
+            <label>Preço Pop-up VIP +3.200 Séries (R$)</label>
+            <input type="number" step="0.01" id="cfg-priceVip" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label>Título Order Bump (Checkout)</label>
+            <input type="text" id="cfg-bumpTitle" />
+          </div>
+          <div>
+            <label>Preço Order Bump (R$)</label>
+            <input type="number" step="0.01" id="cfg-priceBump" />
+          </div>
+        </div>
+        <label>Link de Entrega Pós-Pagamento (Telegram / Drive / Área de Membros)</label>
+        <input type="text" id="cfg-deliveryUrl" />
+        <label>Nova Senha do Painel Admin</label>
+        <input type="text" id="cfg-adminPassword" />
+
+        <button onclick="saveSettings()">💾 SALVAR TODAS AS CONFIGURAÇÕES</button>
+      </div>
+
+      <div class="card">
+        <h2>🧾 Últimos Pedidos PIX</h2>
+        <table>
+          <thead>
+            <tr><th>Cliente</th><th>Plano</th><th>Valor</th><th>Status</th></tr>
+          </thead>
+          <tbody id="orders-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentPass = '';
+
+    async function login() {
+      currentPass = document.getElementById('login-pass').value;
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: currentPass })
+      });
+      const data = await res.json();
+      if (!data.ok) return alert('Senha incorreta!');
+
+      document.getElementById('login-box').style.display = 'none';
+      document.getElementById('admin-panel').style.display = 'block';
+
+      const c = data.config;
+      ['bunnyApiKey','splitUsername','baseUrl','lowtrackPixelId','lowtrackApiToken',
+       'productTitle','productSubtitle','trailerVideoUrl',
+       'priceBasic','priceVip','bumpTitle','priceBump','deliveryUrl','adminPassword'
+      ].forEach(k => {
+        if (document.getElementById('cfg-' + k)) document.getElementById('cfg-' + k).value = c[k] || '';
+      });
+      document.getElementById('cfg-sendSplit100').checked = !!c.sendSplit100;
+
+      const tbody = document.getElementById('orders-tbody');
+      tbody.innerHTML = data.orders.map(o => `
+        <tr>
+          <td>${o.customer.name}</td>
+          <td>${o.planType === 'vip' ? 'VIP 3.200' : 'Série Única'}${o.hasBump ? ' + Bump' : ''}</td>
+          <td>R$ ${Number(o.amount).toFixed(2)}</td>
+          <td><span class="${o.status === 'PAID' ? 'badge-paid' : 'badge-pend'}">${o.status}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    async function uploadVideo() {
+      const fileInput = document.getElementById('video-file');
+      if (!fileInput.files.length) return alert('Selecione o arquivo de vídeo primeiro!');
+
+      const formData = new FormData();
+      formData.append('video', fileInput.files[0]);
+
+      const res = await fetch('/api/admin/upload-video', {
+        method: 'POST',
+        headers: { 'x-admin-password': currentPass },
+        body: formData
+      });
+      const data = await res.json();
+      if (data.ok) {
+        document.getElementById('cfg-trailerVideoUrl').value = data.videoUrl;
+        alert('Vídeo enviado com sucesso! Já está ativo no checkout.');
+      } else {
+        alert('Erro no upload: ' + data.error);
+      }
+    }
+
+    async function saveSettings() {
+      const payload = { password: currentPass };
+      ['bunnyApiKey','splitUsername','baseUrl','lowtrackPixelId','lowtrackApiToken',
+       'productTitle','productSubtitle','trailerVideoUrl',
+       'priceBasic','priceVip','bumpTitle','priceBump','deliveryUrl','adminPassword'
+      ].forEach(k => {
+        payload[k] = document.getElementById('cfg-' + k).value;
+      });
+      payload.sendSplit100 = document.getElementById('cfg-sendSplit100').checked;
+
+      const res = await fetch('/api/admin/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (data.ok) {
+        currentPass = payload.adminPassword;
+        alert('Configurações salvas com sucesso!');
+      } else {
+        alert('Erro ao salvar: ' + data.error);
+      }
+    }
+  </script>
+</body>
+</html>
