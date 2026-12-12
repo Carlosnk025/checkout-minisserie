@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Admin</title>
+  <style>
+    * { box-sizing: border-box; font-family: sans-serif; }
+    body { background: #111827; color: #f9fafb; margin: 0; padding: 16px; }
+    .wrap { max-width: 680px; margin: 0 auto; }
+    .card { background: #1f2937; border-radius: 12px; padding: 18px; margin-bottom: 16px; border: 1px solid #374151; }
+    h2 { margin-top: 0; font-size: 17px; color: #f5c518; }
+    label { display: block; font-size: 13px; color: #d1d5db; margin-bottom: 4px; font-weight: 600; }
+    input[type="text"], input[type="password"], input[type="number"] {
+      width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #4b5563;
+      background: #111827; color: #fff; margin-bottom: 12px; font-size: 14px;
+    }
+    button { background: #22c55e; color: #000; border: none; padding: 13px; border-radius: 8px; font-weight: 800; cursor: pointer; width: 100%; font-size: 15px; }
+    .btn-blue { background: #3b82f6; color: #fff; margin-top: 8px; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div id="login-box" class="card">
+      <h2>🔐 Acesso ao Painel Admin</h2>
+      <label>Senha do Painel</label>
+      <input type="password" id="login-pass" placeholder="Senha padrão: admin123" />
+      <button type="button" onclick="login()">ENTRAR</button>
+    </div>
+
+    <div id="admin-panel" style="display:none;">
+      <div class="card">
+        <h2>🎬 Vídeo da Minissérie</h2>
+        <input type="file" id="video-file" accept="video/*" style="color:#fff; margin-bottom:8px;" />
+        <button type="button" class="btn-blue" onclick="uploadVideo()">⬆️ ENVIAR VÍDEO DO CELULAR</button>
+        <label>Link direto do vídeo ativo:</label>
+        <input type="text" id="cfg-trailerVideoUrl" placeholder="/uploads/previa-minisserie.mp4" />
+      </div>
+
+      <div class="card">
+        <h2>🐰 BunnyPay + LowTrack</h2>
+        <label>Chave API (Apikey BunnyPay)</label>
+        <input type="password" id="cfg-bunnyApiKey" />
+        <label>Username Split (100%)</label>
+        <input type="text" id="cfg-splitUsername" value="carlosnk025" />
+        <label style="display:flex; gap:8px; margin-bottom:12px;"><input type="checkbox" id="cfg-sendSplit100" checked /> Enviar split 100%</label>
+        <label>URL do Site (Render)</label>
+        <input type="text" id="cfg-baseUrl" placeholder="https://onrender.com" />
+        <label>LowTrack Pixel ID</label>
+        <input type="text" id="cfg-lowtrackPixelId" />
+        <label>LowTrack API Token</label>
+        <input type="password" id="cfg-lowtrackApiToken" />
+      </div>
+      <div class="card">
+        <h2>💰 Preços e Link de Entrega</h2>
+        <label>Título da Série</label>
+        <input type="text" id="cfg-productTitle" />
+        <label>Subtítulo</label>
+        <input type="text" id="cfg-productSubtitle" />
+        <label>Preço Série Única (R$)</label>
+        <input type="number" step="0.01" id="cfg-priceBasic" />
+        <label>Preço Pop-up VIP 3.200 Séries (R$)</label>
+        <input type="number" step="0.01" id="cfg-priceVip" />
+        <label>Título Order Bump</label>
+        <input type="text" id="cfg-bumpTitle" />
+        <label>Preço Order Bump (R$)</label>
+        <input type="number" step="0.01" id="cfg-priceBump" />
+        <label>Link de Entrega Pós-PIX</label>
+        <input type="text" id="cfg-deliveryUrl" />
+        <label>Nova Senha Admin</label>
+        <input type="text" id="cfg-adminPassword" />
+        <button type="button" onclick="saveSettings()">💾 SALVAR TUDO</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var currentPass = '';
+    var fields = ['bunnyApiKey','splitUsername','baseUrl','lowtrackPixelId','lowtrackApiToken','productTitle','productSubtitle','trailerVideoUrl','priceBasic','priceVip','bumpTitle','priceBump','deliveryUrl','adminPassword'];
+
+    async function login() {
+      currentPass = document.getElementById('login-pass').value;
+      var res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: currentPass })
+      });
+      var data = await res.json();
+      if (!data.ok) return alert('Senha incorreta!');
+      document.getElementById('login-box').style.display = 'none';
+      document.getElementById('admin-panel').style.display = 'block';
+      fields.forEach(function(k) {
+        if (document.getElementById('cfg-' + k)) document.getElementById('cfg-' + k).value = data.config[k] || '';
+      });
+      document.getElementById('cfg-sendSplit100').checked = !!data.config.sendSplit100;
+    }
+
+    async function uploadVideo() {
+      var fileInput = document.getElementById('video-file');
+      if (!fileInput.files.length) return alert('Selecione o vídeo primeiro!');
+      var formData = new FormData();
+      formData.append('video', fileInput.files[0]);
+      var res = await fetch('/api/admin/upload-video', {
+        method: 'POST',
+        headers: { 'x-admin-password': currentPass },
+        body: formData
+      });
+      var data = await res.json();
+      if (data.ok) {
+        document.getElementById('cfg-trailerVideoUrl').value = data.videoUrl;
+        alert('Vídeo enviado com sucesso!');
+      } else {
+        alert('Erro: ' + data.error);
+      }
+    }
+
+    async function saveSettings() {
+      var payload = { password: currentPass };
+      fields.forEach(function(k) { payload[k] = document.getElementById('cfg-' + k).value; });
+      payload.sendSplit100 = document.getElementById('cfg-sendSplit100').checked;
+      var res = await fetch('/api/admin/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      var data = await res.json();
+      if (data.ok) {
+        currentPass = payload.adminPassword;
+        alert('Configurações salvas!');
+      } else {
+        alert('Erro: ' + data.error);
+      }
+    }
+  </script>
+</body>
+</html>
