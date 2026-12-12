@@ -13,7 +13,6 @@
     h1 { text-align: center; font-size: 22px; line-height: 1.25; margin-bottom: 8px; }
     .subtitle { text-align: center; color: #b5b5c0; font-size: 13.5px; line-height: 1.4; margin-bottom: 14px; }
     
-    /* Player de Vídeo em Destaque (estilo Reels/TikTok vertical) */
     .video-wrapper { position: relative; border-radius: 16px; overflow: hidden; border: 2px solid #e50914; margin-bottom: 16px; background: #000; box-shadow: 0 8px 30px rgba(229,9,20,0.25); }
     .video-wrapper video { width: 100%; display: block; max-height: 520px; object-fit: cover; }
     .unmute-btn { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); background: rgba(229, 9, 20, 0.95); color: #fff; border: 1.5px solid #fff; padding: 8px 16px; border-radius: 30px; font-weight: 800; font-size: 12px; cursor: pointer; z-index: 10; box-shadow: 0 4px 12px rgba(0,0,0,0.6); animation: pulse 1.5s infinite; white-space: nowrap; }
@@ -29,7 +28,6 @@
     .price-big { font-size: 34px; font-weight: 900; color: #fff; margin: 6px 0 14px; }
     .btn-red { width: 100%; background: #e50914; color: #fff; border: none; padding: 16px; border-radius: 10px; font-size: 15.5px; font-weight: 900; cursor: pointer; text-transform: uppercase; box-shadow: 0 4px 20px rgba(229,9,20,0.45); }
     
-    /* Prova Social WhatsApp */
     .social-title { text-align: center; font-size: 15px; font-weight: 700; margin-bottom: 12px; }
     .wpp-card { background: #0b141a; border-radius: 14px; padding: 14px; border: 1px solid #222e35; }
     .wpp-header { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #222e35; padding-bottom: 10px; margin-bottom: 12px; }
@@ -38,7 +36,6 @@
     .msg-out { background: #005c4b; margin-left: auto; }
     .msg-in { background: #202c33; }
 
-    /* Pop-up Upsell 3.200 Séries */
     .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 999; align-items: center; justify-content: center; padding: 16px; }
     .modal-box { background: #181822; border: 2px solid #f5c518; border-radius: 18px; max-width: 420px; width: 100%; padding: 22px; text-align: center; }
     .modal-badge { background: #f5c518; color: #000; font-weight: 900; font-size: 12px; padding: 4px 12px; border-radius: 20px; display: inline-block; margin-bottom: 10px; }
@@ -49,17 +46,16 @@
     .btn-vip { width: 100%; background: #22c55e; color: #000; border: none; padding: 15px; border-radius: 10px; font-size: 14.5px; font-weight: 900; cursor: pointer; margin-bottom: 12px; text-transform: uppercase; }
     .btn-skip { background: none; border: none; color: #9ca3af; font-size: 13px; text-decoration: underline; cursor: pointer; padding: 6px; }
 
-    /* Tela de Checkout */
     #checkout-screen { display: none; background: #f3f4f6; color: #111827; min-height: 100vh; padding-bottom: 50px; }
     .urgency-bar { background: #1d4ed8; color: #fff; text-align: center; padding: 10px; font-weight: 700; font-size: 14px; position: sticky; top: 0; z-index: 50; }
     .chk-wrap { max-width: 480px; margin: 0 auto; padding: 14px; }
     .chk-card { background: #fff; border-radius: 12px; padding: 15px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
     .chk-card h3 { font-size: 15px; margin-bottom: 10px; color: #1f2937; }
-    .chk-video-teaser { border-radius: 10px; overflow: hidden; margin-bottom: 12px; background: #000; position: relative; }
+    .chk-video-teaser { border-radius: 10px; overflow: hidden; margin-bottom: 12px; background: #000; display: none; }
     .chk-video-teaser video { width: 100%; max-height: 220px; object-fit: cover; display: block; }
     .chk-video-badge { background: #dc2626; color: #fff; font-size: 11px; font-weight: 800; text-align: center; padding: 5px; }
     .summary-row { display: flex; gap: 12px; align-items: center; }
-    .summary-row img { width: 58px; height: 76px; border-radius: 8px; object-fit: cover; }
+    .summary-row img { width: 58px; height: 76px; border-radius: 8px; object-fit: cover; display: none; }
     .input-group { margin-bottom: 10px; }
     .input-group input { width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; }
     .bump-box { border: 2px dashed #f59e0b; background: #fffbeb; border-radius: 10px; padding: 12px; cursor: pointer; display: flex; align-items: flex-start; gap: 10px; }
@@ -76,7 +72,6 @@
 </head>
 <body>
 
-  <!-- TELA 1: PRÉVIA INÉDITA + OFERTA -->
   <div id="sales-screen" class="container">
     <div class="badge-top">🔥 Cena inédita • Em alta no Brasil</div>
     <h1 id="ui-title">Meu Marido Bilionário Só Me Dá 9,90 Por Mês</h1>
@@ -114,7 +109,6 @@
     </div>
   </div>
 
-  <!-- POP-UP DE UPSELL (+3.200 SÉRIES) -->
   <div id="upsell-modal" class="modal-overlay">
     <div class="modal-box">
       <div class="modal-badge">⚡ OFERTA EXCLUSIVA LIBERADA</div>
@@ -129,4 +123,11 @@
       <button class="btn-vip" onclick="goToCheckout('vip')">
         SIM! QUERO AS 3.200 SÉRIES POR <span id="ui-vip-price">R$ 14,90</span>
       </button>
-      
+      <button class="btn-skip" onclick="goToCheckout('basic')">
+        Não, obrigado. Quero continuar pagando somente <span id="ui-skip-price">R$ 5,90</span> pelas 300 partes.
+      </button>
+    </div>
+  </div>
+
+  <div id="checkout-screen">
+    
