@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assistir Minissérie Completa</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #0f0f12; color: #fff; }
+    .container { max-width: 480px; margin: 0 auto; padding: 18px 16px 60px; }
+    
+    .badge-top { text-align: center; color: #f5c518; font-weight: 800; font-size: 13px; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+    h1 { text-align: center; font-size: 22px; line-height: 1.25; margin-bottom: 8px; }
+    .subtitle { text-align: center; color: #b5b5c0; font-size: 13.5px; line-height: 1.4; margin-bottom: 14px; }
+    
+    /* Player de Vídeo em Destaque (estilo Reels/TikTok vertical) */
+    .video-wrapper { position: relative; border-radius: 16px; overflow: hidden; border: 2px solid #e50914; margin-bottom: 16px; background: #000; box-shadow: 0 8px 30px rgba(229,9,20,0.25); }
+    .video-wrapper video { width: 100%; display: block; max-height: 520px; object-fit: cover; }
+    .unmute-btn { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); background: rgba(229, 9, 20, 0.95); color: #fff; border: 1.5px solid #fff; padding: 8px 16px; border-radius: 30px; font-weight: 800; font-size: 12px; cursor: pointer; z-index: 10; box-shadow: 0 4px 12px rgba(0,0,0,0.6); animation: pulse 1.5s infinite; white-space: nowrap; }
+    .video-caption { background: #181820; text-align: center; padding: 8px; font-size: 12px; color: #f5c518; font-weight: 700; }
+
+    @keyframes pulse { 0% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.05); } 100% { transform: translateX(-50%) scale(1); } }
+
+    .offer-card { background: #181820; border: 1.5px solid #2e2e3a; border-radius: 16px; padding: 18px; text-align: center; margin-bottom: 22px; }
+    .offer-tag { display: inline-block; background: #e50914; color: #fff; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 6px; margin-bottom: 10px; text-transform: uppercase; }
+    .benefits { list-style: none; text-align: left; margin-bottom: 14px; font-size: 13.5px; color: #e2e2e8; }
+    .benefits li { margin-bottom: 7px; display: flex; align-items: center; gap: 8px; }
+    .benefits li::before { content: "✔"; color: #22c55e; font-weight: bold; }
+    .price-big { font-size: 34px; font-weight: 900; color: #fff; margin: 6px 0 14px; }
+    .btn-red { width: 100%; background: #e50914; color: #fff; border: none; padding: 16px; border-radius: 10px; font-size: 15.5px; font-weight: 900; cursor: pointer; text-transform: uppercase; box-shadow: 0 4px 20px rgba(229,9,20,0.45); }
+    
+    /* Prova Social WhatsApp */
+    .social-title { text-align: center; font-size: 15px; font-weight: 700; margin-bottom: 12px; }
+    .wpp-card { background: #0b141a; border-radius: 14px; padding: 14px; border: 1px solid #222e35; }
+    .wpp-header { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #222e35; padding-bottom: 10px; margin-bottom: 12px; }
+    .wpp-avatar { width: 36px; height: 36px; border-radius: 50%; background: #25d366; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #000; }
+    .msg-in, .msg-out { max-width: 82%; padding: 9px 12px; border-radius: 10px; font-size: 13px; margin-bottom: 8px; line-height: 1.35; }
+    .msg-out { background: #005c4b; margin-left: auto; }
+    .msg-in { background: #202c33; }
+
+    /* Pop-up Upsell 3.200 Séries */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 999; align-items: center; justify-content: center; padding: 16px; }
+    .modal-box { background: #181822; border: 2px solid #f5c518; border-radius: 18px; max-width: 420px; width: 100%; padding: 22px; text-align: center; }
+    .modal-badge { background: #f5c518; color: #000; font-weight: 900; font-size: 12px; padding: 4px 12px; border-radius: 20px; display: inline-block; margin-bottom: 10px; }
+    .modal-box h2 { font-size: 20px; margin-bottom: 8px; color: #fff; }
+    .modal-box p { font-size: 13.5px; color: #ccc; margin-bottom: 14px; line-height: 1.4; }
+    .vip-list { text-align: left; background: #111118; padding: 12px; border-radius: 10px; margin-bottom: 16px; font-size: 13px; list-style: none; }
+    .vip-list li { margin-bottom: 7px; color: #e5e5e5; }
+    .btn-vip { width: 100%; background: #22c55e; color: #000; border: none; padding: 15px; border-radius: 10px; font-size: 14.5px; font-weight: 900; cursor: pointer; margin-bottom: 12px; text-transform: uppercase; }
+    .btn-skip { background: none; border: none; color: #9ca3af; font-size: 13px; text-decoration: underline; cursor: pointer; padding: 6px; }
+
+    /* Tela de Checkout */
+    #checkout-screen { display: none; background: #f3f4f6; color: #111827; min-height: 100vh; padding-bottom: 50px; }
+    .urgency-bar { background: #1d4ed8; color: #fff; text-align: center; padding: 10px; font-weight: 700; font-size: 14px; position: sticky; top: 0; z-index: 50; }
+    .chk-wrap { max-width: 480px; margin: 0 auto; padding: 14px; }
+    .chk-card { background: #fff; border-radius: 12px; padding: 15px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .chk-card h3 { font-size: 15px; margin-bottom: 10px; color: #1f2937; }
+    .chk-video-teaser { border-radius: 10px; overflow: hidden; margin-bottom: 12px; background: #000; position: relative; }
+    .chk-video-teaser video { width: 100%; max-height: 220px; object-fit: cover; display: block; }
+    .chk-video-badge { background: #dc2626; color: #fff; font-size: 11px; font-weight: 800; text-align: center; padding: 5px; }
+    .summary-row { display: flex; gap: 12px; align-items: center; }
+    .summary-row img { width: 58px; height: 76px; border-radius: 8px; object-fit: cover; }
+    .input-group { margin-bottom: 10px; }
+    .input-group input { width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; }
+    .bump-box { border: 2px dashed #f59e0b; background: #fffbeb; border-radius: 10px; padding: 12px; cursor: pointer; display: flex; align-items: flex-start; gap: 10px; }
+    .bump-box input { margin-top: 4px; width: 18px; height: 18px; }
+    .btn-pay { width: 100%; background: #16a34a; color: #fff; border: none; padding: 16px; border-radius: 10px; font-size: 16px; font-weight: 800; cursor: pointer; margin-top: 8px; }
+    
+    #pix-screen { display: none; text-align: center; }
+    .qr-img { width: 220px; height: 220px; margin: 14px auto; display: block; border: 1px solid #e5e7eb; padding: 8px; border-radius: 10px; }
+    .pix-copy { width: 100%; padding: 10px; font-size: 12px; border: 1px solid #d1d5db; border-radius: 8px; background: #f9fafb; margin-bottom: 10px; }
+    
+    .toast-buy { position: fixed; bottom: 14px; left: 14px; background: #111827; color: #fff; padding: 10px 14px; border-radius: 30px; font-size: 12px; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 90; }
+    .dot-green { width: 8px; height: 8px; background: #22c55e; border-radius: 50%; }
+  </style>
+</head>
+<body>
+
+  <!-- TELA 1: PRÉVIA INÉDITA + OFERTA -->
+  <div id="sales-screen" class="container">
+    <div class="badge-top">🔥 Cena inédita • Em alta no Brasil</div>
+    <h1 id="ui-title">Meu Marido Bilionário Só Me Dá 9,90 Por Mês</h1>
+    <p class="subtitle" id="ui-subtitle">Assista à cena abaixo e libere agora a continuação completa (300 episódios) sem cortes.</p>
+
+    <div class="video-wrapper">
+      <button id="unmute-btn" class="unmute-btn" onclick="unmuteMainVideo()">🔊 CLIQUE PARA ATIVAR O SOM</button>
+      <video id="ui-video" autoplay muted loop playsinline controls></video>
+      <div class="video-caption">⚡ O final completo abre automaticamente após o PIX</div>
+    </div>
+
+    <div class="offer-card">
+      <div class="offer-tag">Liberação imediata no celular</div>
+      <ul class="benefits">
+        <li>Continuação Completa (Todos os 300 episódios)</li>
+        <li>Acesso Vitalício e Imediato</li>
+        <li>Sem mensalidades (Pagamento único)</li>
+      </ul>
+      <div class="price-big" id="ui-price-basic">R$ 5,90</div>
+      <button class="btn-red" onclick="openUpsellModal()">CONTINUAR ASSISTINDO POR <span id="ui-btn-price">R$ 5,90</span></button>
+    </div>
+
+    <div class="social-title">Quem assistiu, amou! ❤️</div>
+    <div class="wpp-card">
+      <div class="wpp-header">
+        <div class="wpp-avatar">E</div>
+        <div>
+          <div style="font-weight:700; font-size:14px;">Eliane Cliente</div>
+          <div style="font-size:11px; color:#25d366;">online</div>
+        </div>
+      </div>
+      <div class="msg-out">Aqui está o link com todos os episódios da minissérie! Bom filme 🍿</div>
+      <div class="msg-in">Muito obrigada! Já estou assistindo o final aqui, choquei com a revelação 😍</div>
+      <div class="msg-in">Vou continuar comprando com vc 👏🔥</div>
+    </div>
+  </div>
+
+  <!-- POP-UP DE UPSELL (+3.200 SÉRIES) -->
+  <div id="upsell-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-badge">⚡ OFERTA EXCLUSIVA LIBERADA</div>
+      <h2>Leve +3.200 Minisséries Completas com Acesso Vitalício!</h2>
+      <p>Por apenas uma pequena diferença, desbloqueie o nosso <strong>Catálogo VIP Completo</strong> em vez de levar apenas 1 série:</p>
+      <ul class="vip-list">
+        <li>✅ <strong>+3.200 Minisséries</strong> dubladas e legendadas</li>
+        <li>✅ <strong>Acesso Vitalício</strong> (pague uma única vez)</li>
+        <li>✅ <strong>Atualizações semanais</strong> com lançamentos</li>
+        <li>✅ Assista no celular, computador ou Smart TV</li>
+      </ul>
+      <button class="btn-vip" onclick="goToCheckout('vip')">
+        SIM! QUERO AS 3.200 SÉRIES POR <span id="ui-vip-price">R$ 14,90</span>
+      </button>
+      
